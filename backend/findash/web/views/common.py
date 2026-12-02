@@ -25,14 +25,16 @@ def last_months(current: str, count: int) -> list[str]:
     return [shift_month(current, -n) for n in range(count - 1, -1, -1)]
 
 
-def available_months(session: Session) -> list[str]:
+def available_months(session: Session, today: date | None = None) -> list[str]:
+    """Meses do mais recente ao mais antigo; com `today`, o mês atual entra mesmo sem transações."""
     first, last = session.execute(
         select(func.min(Transaction.date), func.max(Transaction.date)).where(Transaction.state == STATE_ACTIVE)
     ).one()
     if first is None:
-        return []
+        return [month_of(today)] if today else []
     months, cursor = [], month_of(first)
-    while cursor <= month_of(last):
+    end = max(month_of(last), month_of(today)) if today else month_of(last)
+    while cursor <= end:
         months.append(cursor)
         cursor = shift_month(cursor, 1)
     return list(reversed(months))

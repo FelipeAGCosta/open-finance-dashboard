@@ -69,6 +69,17 @@ def test_demo_is_reproducible(tmp_path):
 # ---------------------------------------------------------------- leitura
 
 
+def test_month_turn_lists_current_month_without_transactions(demo_paths):
+    """Dia 1º de dezembro, sem transações no mês: o mês atual continua na lista e as telas respondem."""
+    first_of_month = datetime(2026, 12, 1, 12, 0)
+    with make_client(demo_paths, clock=lambda: first_of_month) as c:
+        meta = c.get("/api/meta").json()
+        assert meta["current_month"] == "2026-12" and meta["months"][:2] == ["2026-12", "2026-11"]
+        assert c.get("/api/expenses").json()["transactions"] == []
+        assert c.get("/api/overview", params={"month": "2026-12"}).status_code == 200
+        assert c.get("/api/plan").status_code == 200
+
+
 def test_meta_lists_months_and_fixed_category_colors(client):
     meta = client.get("/api/meta").json()
     assert meta["current_month"] == "2026-11" and meta["months"][0] == "2026-11" and not meta["demo"]
