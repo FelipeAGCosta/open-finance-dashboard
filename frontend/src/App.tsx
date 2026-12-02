@@ -48,7 +48,7 @@ export default function App() {
               demo={demo}
               subtitle={monthly && current ? formatMonth(current, "title") : TITLES[route].subtitle}
             >
-              {monthly && current && meta.data ? <MonthNav month={current} months={meta.data.months} onChange={setMonth} /> : null}
+              {monthly && current && meta.data ? <MonthNav month={current} current={meta.data.current_month} months={meta.data.months} onChange={setMonth} /> : null}
             </TopBar>
             {meta.isError ? (
               <ErrorState error={meta.error} onRetry={() => meta.refetch()} />
