@@ -73,7 +73,7 @@ export function ExpensesPage({ month }: { month: string }) {
   if (!query.data) return <PageSkeleton cards={3} />;
   const data = query.data;
   const format = (v: number) => formatMoney(v, { hidden });
-  const types = Array.from(new Set(data.transactions.map((t) => t.movement_type)));
+  const types = Array.from(new Set(["despesa", ...data.transactions.map((t) => t.movement_type)]));
   const filtersActive = category !== "todas" || type !== "despesa" || account !== "todas" || fixed !== "todos" || search !== "";
 
   const apply = (change: PendingChange, scope: Scope) => {

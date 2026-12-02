@@ -135,6 +135,7 @@ export function TopBar({ title, subtitle, children, demo }: { title: string; sub
 }
 
 export function MonthNav({ month, months, onChange }: { month: string; months: string[]; onChange: (month: string) => void }) {
+  if (!months.includes(month)) months = [month, ...months].sort().reverse(); // o mês selecionado sempre está na lista
   const index = months.indexOf(month);
   const older = index >= 0 ? months[index + 1] : undefined; // months vem do mais recente para o mais antigo
   const newer = index > 0 ? months[index - 1] : undefined;

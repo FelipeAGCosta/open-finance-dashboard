@@ -26,6 +26,8 @@ export function Select({
   className?: string;
   size?: "sm" | "md";
 }) {
+  // valor fora das opções deixaria o campo em branco: mostra-o mesmo assim
+  const shown = !value || options.some((o) => o.value === value) ? options : [{ value, label: value }, ...options];
   return (
     <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
       <SelectPrimitive.Trigger
@@ -54,7 +56,7 @@ export function Select({
           )}
         >
           <SelectPrimitive.Viewport className="p-1">
-            {options.map((option) => (
+            {shown.map((option) => (
               <SelectPrimitive.Item
                 key={option.value}
                 value={option.value}

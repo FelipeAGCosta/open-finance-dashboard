@@ -150,7 +150,7 @@ def create_app(
                 "demo": ctx.demo,
                 "today": today().isoformat(),
                 "current_month": f"{today():%Y-%m}",
-                "months": available_months(session),
+                "months": available_months(session, today()),
                 "categories": [
                     {"name": name, "essential": essential, "color": colors.get(name)}
                     for name, essential in book.categories.items()
