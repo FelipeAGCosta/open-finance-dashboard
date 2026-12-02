@@ -134,8 +134,9 @@ export function TopBar({ title, subtitle, children, demo }: { title: string; sub
   );
 }
 
-export function MonthNav({ month, months, onChange }: { month: string; months: string[]; onChange: (month: string) => void }) {
-  if (!months.includes(month)) months = [month, ...months].sort().reverse(); // o mês selecionado sempre está na lista
+export function MonthNav({ month, current, months: given, onChange }: { month: string; current: string; months: string[]; onChange: (month: string) => void }) {
+  // o mês atual e o selecionado sempre estão na lista, mesmo sem transações ou com uma API antiga
+  const months = Array.from(new Set([current, month, ...given])).sort().reverse();
   const index = months.indexOf(month);
   const older = index >= 0 ? months[index + 1] : undefined; // months vem do mais recente para o mais antigo
   const newer = index > 0 ? months[index - 1] : undefined;
